@@ -58,12 +58,13 @@ export function TodoApp() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-xs text-muted-foreground">
-        {canSave
-          ? "할 일은 이 브라우저에 저장됩니다"
-          : "이 브라우저에서는 할 일이 저장되지 않습니다"}
+      <p className="text-sm text-muted-foreground">
+        {todos.length === 0
+          ? "새 할 일을 추가해 보세요"
+          : `${todos.length}개 중 ${completedCount}개 완료`}
       </p>
       <Input
+        className="h-11 text-base shadow-sm md:text-sm"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={handleKeyDown}
@@ -81,13 +82,13 @@ export function TodoApp() {
         </TabsList>
       </Tabs>
       {visibleTodos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-xl border border-dashed py-10 text-center text-sm text-muted-foreground">
           {todos.length === 0
             ? "할 일이 없습니다"
             : "해당하는 할 일이 없습니다"}
         </p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
@@ -99,8 +100,13 @@ export function TodoApp() {
           ))}
         </ul>
       )}
-      {completedCount > 0 && (
-        <div className="flex justify-end">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">
+          {canSave
+            ? "할 일은 이 브라우저에 저장됩니다"
+            : "이 브라우저에서는 할 일이 저장되지 않습니다"}
+        </p>
+        {completedCount > 0 && (
           <Button
             variant="ghost"
             size="sm"
@@ -109,8 +115,8 @@ export function TodoApp() {
           >
             완료한 일 지우기 ({completedCount})
           </Button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }
@@ -157,7 +163,7 @@ function TodoItem({
   }
 
   return (
-    <li className="group flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-muted/50">
+    <li className="group flex min-h-12 items-center gap-3 px-3 transition-colors hover:bg-muted/50">
       <Checkbox
         checked={todo.completed}
         onCheckedChange={onToggle}
