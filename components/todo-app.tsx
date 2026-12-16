@@ -100,8 +100,8 @@ export function TodoApp() {
           ))}
         </ul>
       )}
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <p className="min-w-0 text-xs text-muted-foreground">
           {canSave
             ? "할 일은 이 브라우저에 저장됩니다"
             : "이 브라우저에서는 할 일이 저장되지 않습니다"}
